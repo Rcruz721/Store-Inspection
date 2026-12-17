@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store inspection</title>
+<meta name="claude:search" content="A mobile-friendly retail store inspection form. An inspector types the location, marks each checklist item Yes, No or N/A with remarks, adds applause notes, operational plans and sign-off, then creates a PDF report to email. Single-column layout with large tap targets, like a digital audit checklist.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0c141d);--ink:light-dark(#12202e,#e8eef5);--mute:light-dark(#4f5f70,#9fb0c2);--line:light-dark(#d3dee8,#2a3b4f);--card:light-dark(#fff,#152231);--alt:light-dark(#eaf1f8,#1c2f45);--acc:light-dark(#135eab,#32c6f4);--accink:light-dark(#fff,#0c141d);--no:light-dark(#ffd6d1,#4a1d18);--noink:light-dark(#8a1c10,#ffb3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,7vw,44px)}
+h2{font-size:24px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:16px 16px 22px;text-align:center}
+.logo{display:inline-block;max-width:100%;background:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08);border:1px solid var(--line);margin-bottom:12px}
+.logo img{display:block;height:56px;width:auto;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top .wrap{padding:0}
+header.top p{margin:6px 0 0;font-size:15px}
+.score{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-weight:600;background:var(--alt);border-radius:12px;padding:12px}
+.score b{color:var(--acc)}
+.score b{font:700 30px/1 "Space Grotesk",sans-serif;display:block}
+.score span{font-size:13px;font-weight:500}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav.jump a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+section{padding:28px 0 8px}
+section>h2{margin-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea{font:16px Inter,system-ui,sans-serif;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:48px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.item.done-yes{border-color:var(--acc)}
+.item.done-no{border-color:var(--noink)}
+.item h3{font:600 16px/1.35 Inter,system-ui,sans-serif;display:flex;gap:10px}
+.item h3 .n{flex:none;font-family:"Space Grotesk",sans-serif;color:var(--mute);min-width:1.6em}
+.item .d{margin:4px 0 0 calc(1.6em + 10px);color:var(--mute);font-size:15px}
+.item ul{margin:6px 0 0 calc(1.6em + 10px);padding-left:18px;color:var(--mute);font-size:15px}
+.item ul li{margin:3px 0}
+.seg{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-height:48px;font:600 16px Inter,system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true].y{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.seg button[aria-pressed=true].nn{background:var(--no);color:var(--noink);border-color:var(--noink)}
+.seg button[aria-pressed=true].na{background:var(--ink);color:var(--bg)}
+.item textarea{margin-top:10px;min-height:44px}
+.row{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:12px 0;background:var(--card)}
+.row .rm{float:right;margin-top:8px;background:none;border:0;color:var(--mute);font:500 14px Inter,sans-serif;min-height:44px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--bg);width:100%;font-size:18px;min-height:56px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.actions .btn{flex:1 1 180px}
+.note{font-size:14px;color:var(--mute)}
+.err{color:var(--noink);font-weight:600;font-size:15px}
+#result{display:none;border:2px solid var(--acc);border-radius:14px;padding:16px;margin:16px 0;background:var(--card)}
+#result.show{display:block}
+.mailto{overflow-wrap:anywhere;font-size:14px}
+footer{padding:28px 16px 60px;text-align:center}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:64px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="logo"><img src="logo.png" alt="Goodwill North Central Texas" width="640" height="190"></div>
+<h1>Store inspection</h1>
+<p>Mark every item Yes or No, add remarks where needed, then create the PDF.</p>
+<div class="score"><div><b id="sc-pct">0%</b><span>score</span></div><div><b id="sc-yes">0</b><span>yes</span></div><div><b id="sc-no">0</b><span>no</span></div><div><b id="sc-left">31</b><span>left to answer</span></div></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><a href="#details">Details</a><a href="#sales-floor">Sales Floor</a><a href="#office">Office/Admin</a><a href="#backroom">Backroom</a><a href="#applause">Applause</a><a href="#plans">Plans</a><a href="#finish">Send</a></nav>
+<main class="wrap">
+<section id="details">
+<h2>Details</h2>
+<div class="grid2">
+<div><label class="f" for="loc">Location</label><input id="loc" autocomplete="off" placeholder="Store name or number"></div>
+<div><label class="f" for="date">Date</label><input id="date" type="date"></div>
+</div>
+<label class="f" for="insp">Inspector</label><input id="insp" autocomplete="name">
+</section>
+<div id="sections"></div>
+<section id="applause">
+<h2>Applause!</h2>
+<p class="sub">What the store is doing well.</p>
+<div id="ap-list"></div>
+<button class="btn" type="button" id="ap-add">Add applause</button>
+</section>
+<section id="plans">
+<h2>Operational plans</h2>
+<p class="sub">Goals and action steps agreed with the store.</p>
+<div id="op-list"></div>
+<button class="btn" type="button" id="op-add">Add plan</button>
+</section>
+<section id="finish">
+<h2>Sign-off and send</h2>
+<div class="grid2">
+<div><label class="f" for="mod">MOD</label><input id="mod" autocomplete="off"></div>
+<div><label class="f" for="dir">Director</label><input id="dir" autocomplete="off"></div>
+</div>
+<label class="f" for="signdate">Sign-off date</label><input id="signdate" type="date">
+<label class="f" for="emails">Send the PDF to</label>
+<textarea id="emails" rows="2" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@example.org, another@example.org"></textarea>
+<p class="note">Separate addresses with commas or new lines.</p>
+<p class="err" id="err" role="alert"></p>
+<button class="btn primary" type="button" id="submit">Create PDF and send</button>
+<div id="result" aria-live="polite">
+<h3>PDF ready</h3>
+<p id="res-msg"></p>
+<div class="actions">
+<button class="btn" type="button" id="r-share">Share PDF</button>
+<button class="btn" type="button" id="r-copy">Copy email addresses</button>
+<button class="btn" type="button" id="r-dl">Download PDF</button>
+<a class="btn" id="r-mail" href="#">Open email</a>
+</div>
+<p class="note mailto">Recipients: <span id="r-to"></span></p>
+<p class="note">On iPhone and iPad: tap Share PDF, choose Mail, then paste the addresses into the To line.</p>
+<button class="btn" type="button" id="r-new" style="margin-top:12px;width:100%">Start a new inspection</button>
+</div>
+</section>
+</main>
+<footer class="note">Your answers are saved on this device until you start a new inspection.</footer>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const S=[
+{id:'sales-floor',name:'Sales Floor',items:[
+{t:'Store exterior and interior cleanliness',s:['Outdoor: parking lot and front entrance free of trash, lawn and flower beds maintained and watered, no shopping carts out, door mats squarely in front of doors','Doors, windows and floors: no streaks, tape residue or dirty sills; floor clean with no stickers or black residue; carpets vacuumed','Lighting: all interior and exterior lighting working']},
+{t:'Greeted upon entry'},
+{t:'Neatness of counter area',d:'No merchandise, trash or misc. items on, behind or under the counter. Only Marketing-approved signage.'},
+{t:'New Goods merchandising',d:'Vertical merchandising, proper signage displayed.'},
+{t:'New Goods consolidating and scan-outs',s:['Consolidating being performed, backstock being pulled, correct signage','Scan-outs: proper separation of New Goods, chips and drinks; proper comments for the inventory adjustment process']},
+{t:'Textiles: quantity and merchandising',s:['Racks are shoppable, not too full and not too empty','Grids and clothing displays used correctly, textiles off the floor and hanging properly, sizing rings used correctly']},
+{t:'Floor map',d:'Categories have proper signage and the floor map matches the floor layout.'},
+{t:'Textile rotation',d:'No off-rotation color tags on the floor.'},
+{t:'Fitting rooms',d:'Locked if required, clean, no merchandise left, mirrors clean, no price tags.'},
+{t:'Pricing audit of textiles',d:'All product correctly priced according to quality.'},
+{t:'Wares: quantity and merchandising',s:['Shelves comfortably full','Endcap displays set up, wares neatly displayed by category']},
+{t:'Pricing audit of wares',d:'All product correctly priced according to quality.'},
+{t:'Merchandising of furniture',d:'Arranged in a shoppable fashion, neatly organized, priced correctly according to quality.'},
+{t:'Restrooms',s:['No odor, air fresheners working','Toilet, sink, mirror and floor clean','Toilet paper, hand towels and soap stocked']},
+{t:'On-the-spot SMILE and Mission/Vision quiz',d:'Pick an employee who has been here 30 days or more.',s:['SMILE quiz','Mission/Vision quiz']}]},
+{id:'office',name:'Office/Admin',items:[
+{t:"Manager's office clean",d:'Not decorated with donated items.'},
+{t:'Quarterly one-on-ones completed'},
+{t:'GoodMap completed and displayed correctly',d:'Office, cashier, time clock, donations, production desk.'},
+{t:'Audit of petty cash log',d:'AM/MID/PM entries daily, all receipts logged and filed.'},
+{t:'Audit of found money log and receipts'}]},
+{id:'backroom',name:'Backroom',items:[
+{t:'Kaizen audits, map and staging',s:['Weekly Kaizen audits done and filed by the backroom captain','Kaizen map displayed for employees','Hardline staged per Kaizen (quantity and position of canvas carts, bins, salvage containers)','Softline staged per Kaizen','Donation staged per Kaizen']},
+{t:'Hardline stations free of clutter',d:'Only proper processing supplies.'},
+{t:'Softline station free of clutter',d:'Only proper processing supplies.'},
+{t:'Donation cart free of clutter',d:'Only proper processing supplies.'},
+{t:'Presort station clean and free of clutter',d:'If applicable. Swept and free of debris.',na:1},
+{t:'G.R.A.T.I.S.',d:'RDAs know what it means and understand the process.'},
+{t:'Presort station staged per Kaizen',d:'If applicable. Quantity and position of canvas carts, bins and salvage containers.',na:1},
+{t:'Ecomm organized and maintained'},
+{t:'Production numbers displayed and tracked'},
+{t:'Dock and compactor/dumpster clean and free of debris'},
+{t:'Breakroom and training kiosk',s:['Breakroom clean and free of clutter','Training kiosk free of clutter and working properly']}]}];
+let n=0;S.forEach(s=>s.items.forEach(i=>i.n=++n));
+const ALL=S.flatMap(s=>s.items),KEY='storeInspection.v1',$=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIELDS=['loc','date','insp','mod','dir','signdate','emails'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const blank=()=>({f:{date:today(),signdate:today()},a:{},r:{},ap:[{},{},{}],op:[{},{},{}]});
+let st=blank(),pdfBlob=null,pdfName='',LOGO=null;
+fetch('logo.png').then(r=>r.blob()).then(b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)})).then(d=>LOGO=d).catch(()=>{});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+$('sections').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.name}</h2><p class="sub">${s.items.length} items</p>`+s.items.map(i=>`
+<div class="item" id="it${i.n}"><h3><span class="n">${i.n}</span><span>${esc(i.t)}</span></h3>${i.d?`<p class="d">${esc(i.d)}</p>`:''}${i.s?`<ul>${i.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+<div class="seg" role="group" aria-label="Answer for item ${i.n}"><button type="button" class="y" data-n="${i.n}" data-v="Y" aria-pressed="false">Yes</button><button type="button" class="nn" data-n="${i.n}" data-v="N" aria-pressed="false">No</button>${i.na?`<button type="button" class="na" data-n="${i.n}" data-v="NA" aria-pressed="false">N/A</button>`:''}</div>
+<textarea id="rm${i.n}" data-r="${i.n}" rows="1" placeholder="Remarks${i.s?' (note which part failed)':''}" aria-label="Remarks for item ${i.n}"></textarea></div>`).join('')+'</section>').join('');
+
+const rowsHtml=(k,list)=>list.map((r,ix)=>k==='ap'
+?`<div class="row"><button class="rm" type="button" data-del="ap" data-ix="${ix}">Remove</button><label class="f" for="ap-t${ix}">Topic</label><input id="ap-t${ix}" data-k="ap" data-ix="${ix}" data-p="t" value="${esc(r.t)}"><label class="f" for="ap-n${ix}">Notes</label><textarea id="ap-n${ix}" data-k="ap" data-ix="${ix}" data-p="n" rows="2">${esc(r.n)}</textarea></div>`
+:`<div class="row"><button class="rm" type="button" data-del="op" data-ix="${ix}">Remove</button><label class="f" for="op-g${ix}">Goal</label><input id="op-g${ix}" data-k="op" data-ix="${ix}" data-p="g" value="${esc(r.g)}"><label class="f" for="op-a${ix}">Action step</label><textarea id="op-a${ix}" data-k="op" data-ix="${ix}" data-p="a" rows="2">${esc(r.a)}</textarea><label class="f" for="op-d${ix}">Completion date</label><input id="op-d${ix}" type="date" data-k="op" data-ix="${ix}" data-p="d" value="${esc(r.d)}"></div>`).join('');
+const drawRows=()=>{$('ap-list').innerHTML=rowsHtml('ap',st.ap);$('op-list').innerHTML=rowsHtml('op',st.op)};
+
+const tally=()=>{let y=0,no=0,na=0;ALL.forEach(i=>{const v=st.a[i.n];v==='Y'?y++:v==='N'?no++:v==='NA'&&na++});return{y,no,na,left:ALL.length-y-no-na,pct:y+no?Math.round(100*y/(y+no)):0}};
+const paint=()=>{
+  ALL.forEach(i=>{const v=st.a[i.n];document.querySelectorAll(`[data-n="${i.n}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const el=$('it'+i.n);el.classList.toggle('done-yes',v==='Y');el.classList.toggle('done-no',v==='N')});
+  const t=tally();$('sc-pct').textContent=t.pct+'%';$('sc-yes').textContent=t.y;$('sc-no').textContent=t.no;$('sc-left').textContent=t.left;
+};
+const load=()=>{FIELDS.forEach(f=>$(f).value=st.f[f]||'');ALL.forEach(i=>$('rm'+i.n).value=st.r[i.n]||'');drawRows();paint()};
+load();
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-v]');
+  if(b){const k=b.dataset.n;st.a[k]=st.a[k]===b.dataset.v?undefined:b.dataset.v;save();paint();return}
+  const d=e.target.closest('[data-del]');
+  if(d){st[d.dataset.del].splice(+d.dataset.ix,1);save();drawRows()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(FIELDS.includes(t.id))st.f[t.id]=t.value;
+  else if(t.dataset.r)st.r[t.dataset.r]=t.value;
+  else if(t.dataset.k)st[t.dataset.k][+t.dataset.ix][t.dataset.p]=t.value;
+  else return;
+  save();
+});
+$('ap-add').onclick=()=>{st.ap.push({});save();drawRows();$('ap-t'+(st.ap.length-1)).focus()};
+$('op-add').onclick=()=>{st.op.push({});save();drawRows();$('op-g'+(st.op.length-1)).focus()};
+
+const emails=()=>(st.f.emails||'').split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);
+const okEmail=x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x);
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${+m}/${+d}/${y}`};
+
+function buildPdf(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'letter'});
+  const W=612,M=40,CW=W-2*M,H=792;let y=M;
+  const need=h=>{if(y+h>H-M){doc.addPage();y=M}};
+  const text=(s,x,w,size,style,color)=>{doc.setFont('helvetica',style||'normal');doc.setFontSize(size);doc.setTextColor(...(color||[20,20,20]));const lines=doc.splitTextToSize(String(s),w);return lines};
+  const put=(lines,x,size,lh)=>{lines.forEach(l=>{need(lh);doc.text(l,x,y+size);y+=lh})};
+  const t=tally();
+  if(LOGO){doc.addImage(LOGO,'PNG',M,y,150,150*190/640);y+=150*190/640+12}
+  put(text('Store Inspection',M,CW,20,'bold'),M,20,26);
+  const meta=[['Location',st.f.loc],['Date',fmtDate(st.f.date)],['Inspector',st.f.insp]];
+  meta.forEach(([k,v])=>{put(text(`${k}: ${v||'-'}`,M,CW,11),M,11,15)});
+  y+=6;doc.setFillColor(234,241,248);need(34);doc.rect(M,y,CW,30,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(20,20,20);
+  doc.text(`Score ${t.pct}%   Yes ${t.y}   No ${t.no}   N/A ${t.na}   Unanswered ${t.left}`,M+10,y+20);y+=42;
+  const lbl={Y:'YES',N:'NO',NA:'N/A'},col={Y:[30,130,80],N:[170,30,20],NA:[90,90,90]};
+  S.forEach(s=>{
+    need(40);y+=6;put(text(s.name,M,CW,14,'bold'),M,14,20);doc.setDrawColor(200);doc.line(M,y,M+CW,y);y+=6;
+    s.items.forEach(i=>{
+      const v=st.a[i.n],ansW=46,tw=CW-ansW-24;
+      const tl=text(i.t,M+22,tw,11,'bold');
+      const extra=[];if(i.d)extra.push(...text(i.d,M+22,tw,9.5,'normal'));if(i.s)i.s.forEach(x=>extra.push(...text('- '+x,M+22,tw,9.5,'normal')));
+      const rm=st.r[i.n]?text('Remarks: '+st.r[i.n],M+22,tw,10,'italic'):[];
+      need(tl.length*14+Math.min(extra.length,3)*12+8);
+      const top=y;
+      doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(120);doc.text(String(i.n),M,y+11);
+      doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...(v?col[v]:[150,150,150]));doc.text(v?lbl[v]:'-',M+CW,y+11,{align:'right'});
+      doc.setTextColor(20,20,20);put(tl,M+22,11,14);
+      doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(100);put(extra,M+22,9.5,12);
+      if(rm.length){doc.setFont('helvetica','italic');doc.setFontSize(10);doc.setTextColor(20,20,20);put(rm,M+22,10,13)}
+      y+=6;doc.setDrawColor(230);doc.line(M,y,M+CW,y);y+=6;
+    });
+  });
+  const block=(title,rows)=>{need(40);y+=8;put(text(title,M,CW,14,'bold'),M,14,20);
+    if(!rows.length){put(text('None recorded.',M,CW,10),M,10,14);return}
+    rows.forEach(r=>{r.forEach(([k,v],ix)=>{const l=text(`${k}: ${v}`,M,CW,10,ix?'normal':'bold');doc.setTextColor(20,20,20);put(l,M,10,13)});y+=6})};
+  block('Applause!',st.ap.filter(r=>r.t||r.n).map(r=>[['Topic',r.t||'-'],['Notes',r.n||'-']]));
+  block('Operational plans',st.op.filter(r=>r.g||r.a||r.d).map(r=>[['Goal',r.g||'-'],['Action step',r.a||'-'],['Completion date',fmtDate(r.d)||'-']]));
+  need(60);y+=10;put(text('Sign-off',M,CW,14,'bold'),M,14,20);
+  [['MOD',st.f.mod],['Director',st.f.dir],['Date',fmtDate(st.f.signdate)]].forEach(([k,v])=>put(text(`${k}: ${v||'-'}`,M,CW,11),M,11,16));
+  const pages=doc.getNumberOfPages();for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140);doc.text(`${st.f.loc||'Store'} inspection, ${fmtDate(st.f.date)}  -  page ${p} of ${pages}`,M,H-20)}
+  return doc.output('blob');
+}
+
+const subject=()=>`Store inspection: ${st.f.loc||''} ${fmtDate(st.f.date)}`.trim();
+const copyEmails=()=>{try{return navigator.clipboard.writeText(emails().join(', ')).then(()=>1,()=>0)}catch(e){return Promise.resolve(0)}};
+const sharePdf=()=>{
+  const file=new File([pdfBlob],pdfName,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],title:subject(),text:subject()}).then(()=>1,e=>e.name==='AbortError'?1:0);
+  return Promise.resolve(0);
+};
+const download=()=>{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=pdfName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+
+$('submit').onclick=()=>{
+  const err=[],t=tally(),em=emails();
+  if(!st.f.loc)err.push('Enter the location.');
+  if(t.left)err.push(`${t.left} item${t.left>1?'s are':' is'} not answered yet.`);
+  if(!em.length)err.push('Enter at least one email address.');
+  const bad=em.filter(x=>!okEmail(x));if(bad.length)err.push('Check these addresses: '+bad.join(', '));
+  $('err').textContent=err.join(' ');
+  if(err.length){if(t.left){const f=ALL.find(i=>!st.a[i.n]);$('it'+f.n).scrollIntoView({block:'center'})}return}
+  if(!window.jspdf){$('err').textContent='The PDF tool did not load. Check your connection and reload the page.';return}
+  pdfBlob=buildPdf();pdfName=`Inspection ${(st.f.loc||'store').replace(/[^\w\- ]+/g,'').trim()} ${st.f.date||today()}.pdf`;
+  $('r-to').textContent=em.join(', ');
+  $('r-mail').href=`mailto:${em.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent('The inspection PDF is attached.')}`;
+  $('result').classList.add('show');
+  Promise.all([copyEmails(),sharePdf()]).then(([c,ok])=>{$('res-msg').textContent=(c?'The email addresses are copied. ':'')+`Score ${t.pct}% (${t.y} yes, ${t.no} no, ${t.na} N/A).`+(ok?'':' Sharing is not available here: download the PDF and attach it to an email.')});
+  $('result').scrollIntoView({block:'start'});
+};
+$('r-share').onclick=()=>sharePdf().then(ok=>{if(!ok)$('res-msg').textContent='Sharing is not available in this browser. Use Download PDF instead.'});
+$('r-copy').onclick=()=>copyEmails().then(c=>{$('r-copy').textContent=c?'Copied':'Copy failed: select the addresses below'});
+$('r-dl').onclick=download;
+$('r-new').onclick=()=>{
+  const box=$('r-new');if(box.dataset.sure!=='1'){box.dataset.sure='1';box.textContent='Tap again to clear this inspection';return}
+  st=blank();save();pdfBlob=null;$('result').classList.remove('show');$('err').textContent='';box.dataset.sure='';box.textContent='Start a new inspection';load();scrollTo(0,0)};
+}
+</script>
+</body>
+</html>
